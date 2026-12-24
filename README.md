@@ -25,10 +25,11 @@ with no build step.
 - Clean home page with just the 10 technology cards (topic counts and
   progress) — topics appear only after clicking a technology, grouped
   Beginner → Intermediate → Advanced
-- Search across topic names, summaries and commands (try `OIDC`, `docker run`, `HPA`)
-- Each topic page has structured fields: summary, key points, a command/example
-  with notes, common mistakes, a 30-second interview-answer guide, and a
-  scenario question
+- Search across topic names, deep explanations and commands (try `OIDC`, `docker run`, `HPA`)
+- Each of the 176 topics is a deep dive: what it is, why it matters, how it
+  works, a real production example, key points, 2–3 commands with every
+  argument explained, common mistakes, an ordered troubleshooting playbook,
+  a 30-second interview answer, and a scenario question
 - Mark topics **Weak / Learning / Done** — saved in your browser via `localStorage`
 - Overall progress bar (done / total) and per-section counts
 - Revision queue that automatically collects your Weak topics
@@ -76,7 +77,7 @@ open `index.html` directly in a browser.)
 
 ## Roadmap
 
-- [ ] Deepen each topic: full explanations, argument-by-argument command breakdowns
+- [x] Deepen each topic: full explanations, argument-by-argument command breakdowns
 - [ ] MCQ test per topic with instant feedback
 - [ ] Personal notes per topic
 - [ ] Hands-on lab links (Docker, Kubernetes, Terraform, AWS)
@@ -86,6 +87,7 @@ open `index.html` directly in a browser.)
 ## Honest note
 
 This is a **learning project**, built as a personal study system while preparing
-for DevOps / Cloud / SRE roles. Topic summaries are study scaffolding — short
-structured prompts to learn from and expand — not production documentation.
+for DevOps / Cloud / SRE roles. Topic content is written as a personal study
+system — deep explanations to learn from and revise — not official vendor
+documentation; always verify commands against current docs before production use.
 Progress data never leaves your browser.

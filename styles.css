@@ -85,3 +85,13 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 @media (max-width:420px){
   .tech-grid{grid-template-columns:1fr}
 }
+
+/* Deep topic detail */
+#topicDetail p{max-width:75ch}
+.command-block{margin:.9rem 0 1.2rem}
+.command-block pre{margin:0 0 .5rem}
+.args-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.args-table td{border:1px solid var(--border);padding:.45rem .65rem;vertical-align:top}
+.args-table td:first-child{white-space:nowrap;color:var(--accent);background:var(--surface);width:1%}
+#topicDetail li{margin:.3rem 0}
+@media (max-width:640px){.args-table td:first-child{white-space:normal}}

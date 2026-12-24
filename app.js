@@ -34,7 +34,10 @@ function countByStatus(topics, status) {
   return topics.filter((t) => progress[t.id] === status).length;
 }
 function matchesSearch(topic) {
-  const haystack = [topic.title, topic.section, topic.level, topic.summary, topic.command]
+  const haystack = [topic.title, topic.section, topic.level, topic.summary,
+    topic.what, topic.why, topic.how, topic.example,
+    (topic.keyPoints || []).join(" "),
+    (topic.commands || []).map((c) => c.cmd).join(" ")]
     .join(" ")
     .toLowerCase();
   return searchQuery.toLowerCase().split(/\s+/).every((word) => haystack.includes(word));
@@ -196,10 +199,19 @@ function openTopic(id) {
   $("detailLevel").textContent = topic.level;
   $("detailTitle").textContent = topic.title;
   $("detailSummary").textContent = topic.summary;
-  $("detailKeyPoints").innerHTML = topic.keyPoints.map((p) => `<li>${escapeHtml(p)}</li>`).join("");
-  $("detailCommand").textContent = topic.command;
-  $("detailCommandNote").textContent = topic.commandNote;
-  $("detailMistakes").innerHTML = topic.mistakes.map((m) => `<li>${escapeHtml(m)}</li>`).join("");
+  $("detailWhat").textContent = topic.what || "";
+  $("detailWhy").textContent = topic.why || "";
+  $("detailHow").textContent = topic.how || "";
+  $("detailExample").textContent = topic.example || "";
+  $("detailKeyPoints").innerHTML = (topic.keyPoints || []).map((p) => `<li>${escapeHtml(p)}</li>`).join("");
+  $("detailCommands").innerHTML = (topic.commands || []).map((c) => `
+    <div class="command-block">
+      <pre><code>${escapeHtml(c.cmd)}</code></pre>
+      ${(c.args && c.args.length) ? `<table class="args-table"><tbody>${c.args.map((a) =>
+        `<tr><td><code>${escapeHtml(a.arg)}</code></td><td>${escapeHtml(a.meaning)}</td></tr>`).join("")}</tbody></table>` : ""}
+    </div>`).join("");
+  $("detailMistakes").innerHTML = (topic.mistakes || []).map((m) => `<li>${escapeHtml(m)}</li>`).join("");
+  $("detailTroubleshooting").innerHTML = (topic.troubleshooting || []).map((m) => `<li>${escapeHtml(m)}</li>`).join("");
   $("detailInterview").textContent = topic.interview;
   $("detailScenario").textContent = topic.scenario;
   $("backBtn").textContent =
