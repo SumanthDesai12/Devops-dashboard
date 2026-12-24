@@ -21,6 +21,7 @@
   }
 }
 *{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
 body{
   margin:0;background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -28,7 +29,7 @@ body{
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:2.25rem}
 input,textarea{font:inherit;color:inherit}
 .mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
-.page{max-width:48rem;margin:0 auto;width:100%;padding:0 1rem 4rem}
+.page{max-width:48rem;margin:0 auto;width:100%;min-width:0;padding:0 1rem 4rem}
 svg{flex-shrink:0}
 
 /* Home header + overall progress */
@@ -81,9 +82,8 @@ svg{flex-shrink:0}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
 .section-head h2{margin:0;font-size:1.125rem;font-weight:600}
 .section-head p{margin:0;font-size:.875rem;color:var(--dim)}
-.tech-grid{margin-top:.75rem;display:grid;gap:.625rem}
-@media (min-width:640px){.tech-grid{grid-template-columns:1fr 1fr}}
-.tech-card{border-radius:var(--radius);background:var(--surface);padding:1rem;text-align:left;width:100%}
+.tech-grid{margin-top:.75rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.625rem}
+.tech-card{border-radius:var(--radius);background:var(--surface);padding:1rem;text-align:left;width:100%;min-width:0}
 .tech-card .top{display:flex;align-items:center;gap:.75rem}
 .icon-tile{display:flex;align-items:center;justify-content:center;border-radius:.75rem;width:2.5rem;height:2.5rem}
 .icon-tile.lg{width:3rem;height:3rem}
@@ -214,3 +214,81 @@ svg{flex-shrink:0}
 .prev-next button.next .dir{justify-content:flex-end}
 .prev-next .t{display:block;margin-top:.125rem;font-weight:500;line-height:1.35}
 .not-found{padding:4rem 0;text-align:center;color:var(--dim)}
+
+/* ---------- Responsive layout ----------
+   Phone-first base above; wider screens get a real landing page instead
+   of a zoomed-in phone column. Content and wording unchanged. */
+
+/* Large phones / small tablets: 2 card columns */
+@media (min-width:560px){
+  .tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Tablet: wider page, 3 card columns, progress buttons beside the bar */
+@media (min-width:768px){
+  .page{max-width:64rem;padding:0 1.25rem 3rem}
+  .page.view-concept{max-width:56.25rem}
+  .tech-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home-head{padding-top:1.25rem}
+  .progress-card{padding:.875rem 1rem}
+  .search-wrap{margin-top:1rem}
+  .search-wrap input{padding:.625rem 2.5rem}
+  .tech-section{margin-top:1.25rem}
+  .home-footer{margin-top:1.5rem;padding-top:1rem}
+}
+
+/* Laptop/desktop: ~1200px landing page, compact header/progress/search,
+   10 tech cards in 4 columns (5 once there is room) so the home screen
+   fits a typical laptop viewport height without much scrolling. */
+@media (min-width:1024px){
+  .page{padding:0 1.5rem 2rem}
+  .page.view-home{max-width:75rem}
+  .page.view-tech,.page.view-revision{max-width:64rem}
+  .page.view-concept{max-width:56.25rem}
+  button{min-height:2rem}
+
+  .home-head{padding-top:1rem;display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+  .home-head h1{font-size:1.375rem}
+  .home-head p{margin:0;font-size:.8125rem}
+
+  .progress-card{
+    margin-top:.75rem;padding:.75rem 1rem;
+    display:grid;grid-template-columns:minmax(15rem,1fr) minmax(20rem,1.25fr);
+    column-gap:1rem;align-items:center;
+  }
+  .progress-top{grid-column:1;grid-row:1}
+  .progress-card .bar{grid-column:1;grid-row:2;margin-top:.5rem}
+  .progress-big{font-size:1.5rem}
+  .progress-big span{font-size:1rem}
+  .progress-sub{font-size:.8125rem}
+  .continue-btn{grid-column:2;grid-row:1;margin-top:0;padding:.55rem .875rem}
+  .revision-btn{grid-column:2;grid-row:2;margin-top:.5rem;padding:.55rem .875rem}
+
+  .search-wrap{margin-top:.75rem}
+  .search-wrap input{padding:.55rem 2.5rem;font-size:.9375rem}
+
+  .tech-section{margin-top:1rem}
+  .section-head h2{font-size:1rem}
+  .section-head p{font-size:.8125rem}
+  .tech-grid{margin-top:.5rem;grid-template-columns:repeat(4,minmax(0,1fr));gap:.625rem}
+  .tech-card{padding:.75rem}
+  .tech-card .top{gap:.625rem}
+  .icon-tile{width:2.25rem;height:2.25rem;border-radius:.625rem}
+  .tech-card .name{font-size:.9375rem}
+  .tech-card .tagline{font-size:.75rem}
+  .tech-card .bottom{margin-top:.5rem;gap:.5rem}
+  .tech-card .count{font-size:.6875rem}
+  .tech-card .weak-note{margin-top:.375rem}
+
+  .home-footer{margin-top:1rem;padding-top:.75rem}
+
+  /* Reading pages stay a comfortable measure on wide screens */
+  .concept-title{font-size:1.75rem}
+  .detail-section{margin-top:1.5rem}
+  .results{margin-top:.75rem}
+}
+
+/* Wide laptop: all 10 technologies as a 5 x 2 grid */
+@media (min-width:1150px){
+  .tech-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}

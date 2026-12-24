@@ -405,6 +405,7 @@ function conceptHtml(conceptId) {
 /* ---------- Render + events ---------- */
 function render(keepScroll) {
   const y = window.scrollY;
+  app.className = `page view-${view.kind}`;
   app.innerHTML =
     view.kind === "home" ? homeHtml() :
     view.kind === "tech" ? techHtml(view.techId) :
