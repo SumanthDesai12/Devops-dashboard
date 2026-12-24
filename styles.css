@@ -216,79 +216,52 @@ svg{flex-shrink:0}
 .not-found{padding:4rem 0;text-align:center;color:var(--dim)}
 
 /* ---------- Responsive layout ----------
-   Phone-first base above; wider screens get a real landing page instead
-   of a zoomed-in phone column. Content and wording unchanged. */
+   Mobile 1 column, tablet 2, desktop exactly 3 tech cards per line
+   with generous spacing. Content and wording unchanged. */
 
-/* Large phones / small tablets: 2 card columns */
-@media (min-width:560px){
-  .tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
-/* Tablet: wider page, 3 card columns, progress buttons beside the bar */
-@media (min-width:768px){
-  .page{max-width:64rem;padding:0 1.25rem 3rem}
+/* Tablet: 2 card columns */
+@media (min-width:768px) and (max-width:1023px){
+  .page{max-width:56rem;padding:0 1.5rem 3rem}
   .page.view-concept{max-width:56.25rem}
-  .tech-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .home-head{padding-top:1.25rem}
-  .progress-card{padding:.875rem 1rem}
-  .search-wrap{margin-top:1rem}
-  .search-wrap input{padding:.625rem 2.5rem}
-  .tech-section{margin-top:1.25rem}
-  .home-footer{margin-top:1.5rem;padding-top:1rem}
+  .tech-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:1rem}
+  .tech-card{padding:1.25rem}
+  .tech-card .name,.tech-card .tagline{white-space:normal;overflow:visible;text-overflow:clip}
+  .tech-card .tagline{line-height:1.45;margin-top:.2rem}
 }
 
-/* Laptop/desktop: ~1200px landing page, compact header/progress/search,
-   10 tech cards in 4 columns (5 once there is room) so the home screen
-   fits a typical laptop viewport height without much scrolling. */
+/* Laptop/desktop: ~1100px container, exactly 3 cards per line,
+   24px gaps, taller comfortable cards, text wraps instead of truncating. */
 @media (min-width:1024px){
-  .page{padding:0 1.5rem 2rem}
-  .page.view-home{max-width:75rem}
+  .page{padding:0 1.5rem 3rem}
+  .page.view-home{max-width:68.75rem} /* 1100px */
   .page.view-tech,.page.view-revision{max-width:64rem}
   .page.view-concept{max-width:56.25rem}
   button{min-height:2rem}
 
-  .home-head{padding-top:1rem;display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
-  .home-head h1{font-size:1.375rem}
-  .home-head p{margin:0;font-size:.8125rem}
+  .home-head{padding-top:1.75rem}
+  .home-head h1{font-size:1.75rem}
+  .home-head p{margin-top:.4rem;font-size:.9375rem;line-height:1.5}
 
-  .progress-card{
-    margin-top:.75rem;padding:.75rem 1rem;
-    display:grid;grid-template-columns:minmax(15rem,1fr) minmax(20rem,1.25fr);
-    column-gap:1rem;align-items:center;
-  }
-  .progress-top{grid-column:1;grid-row:1}
-  .progress-card .bar{grid-column:1;grid-row:2;margin-top:.5rem}
-  .progress-big{font-size:1.5rem}
-  .progress-big span{font-size:1rem}
-  .progress-sub{font-size:.8125rem}
-  .continue-btn{grid-column:2;grid-row:1;margin-top:0;padding:.55rem .875rem}
-  .revision-btn{grid-column:2;grid-row:2;margin-top:.5rem;padding:.55rem .875rem}
+  .progress-card{margin-top:1.25rem;padding:1.25rem 1.5rem}
+  .continue-btn,.revision-btn{padding:.8rem 1rem}
 
-  .search-wrap{margin-top:.75rem}
-  .search-wrap input{padding:.55rem 2.5rem;font-size:.9375rem}
+  .search-wrap{margin-top:1.25rem}
+  .search-wrap input{padding:.8rem 2.5rem;font-size:1rem}
 
-  .tech-section{margin-top:1rem}
-  .section-head h2{font-size:1rem}
-  .section-head p{font-size:.8125rem}
-  .tech-grid{margin-top:.5rem;grid-template-columns:repeat(4,minmax(0,1fr));gap:.625rem}
-  .tech-card{padding:.75rem}
-  .tech-card .top{gap:.625rem}
-  .icon-tile{width:2.25rem;height:2.25rem;border-radius:.625rem}
-  .tech-card .name{font-size:.9375rem}
-  .tech-card .tagline{font-size:.75rem}
-  .tech-card .bottom{margin-top:.5rem;gap:.5rem}
-  .tech-card .count{font-size:.6875rem}
-  .tech-card .weak-note{margin-top:.375rem}
+  .tech-section{margin-top:2rem}
+  .section-head h2{font-size:1.25rem}
+  .tech-grid{margin-top:1.25rem;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .tech-card{padding:1.5rem;min-height:9.5rem;display:flex;flex-direction:column}
+  .tech-card .top{gap:1rem;align-items:flex-start}
+  .icon-tile{width:3rem;height:3rem;border-radius:.875rem}
+  .tech-card .name{font-size:1.125rem;line-height:1.35;white-space:normal;overflow:visible;text-overflow:clip}
+  .tech-card .tagline{font-size:.9375rem;line-height:1.5;margin-top:.3rem;white-space:normal;overflow:visible;text-overflow:clip}
+  .tech-card .bottom{margin-top:auto;padding-top:1.25rem;gap:.75rem}
+  .tech-card .count{font-size:.8125rem}
+  .tech-card .weak-note{margin-top:.75rem}
 
-  .home-footer{margin-top:1rem;padding-top:.75rem}
-
-  /* Reading pages stay a comfortable measure on wide screens */
+  .home-footer{margin-top:2.5rem;padding-top:1.25rem}
   .concept-title{font-size:1.75rem}
   .detail-section{margin-top:1.5rem}
   .results{margin-top:.75rem}
-}
-
-/* Wide laptop: all 10 technologies as a 5 x 2 grid */
-@media (min-width:1150px){
-  .tech-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
