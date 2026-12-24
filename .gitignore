@@ -1,0 +1,15 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Logs & local files
+*.log
+.env
+.env.*
+
+# Dependencies / build output (not needed today — static site, no build step)
+node_modules/
+dist/
