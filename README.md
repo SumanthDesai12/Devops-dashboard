@@ -22,7 +22,9 @@ with no build step.
 
 ## Features
 
-- Browse topics by section, ordered Beginner → Intermediate → Advanced
+- Clean home page with just the 10 technology cards (topic counts and
+  progress) — topics appear only after clicking a technology, grouped
+  Beginner → Intermediate → Advanced
 - Search across topic names, summaries and commands (try `OIDC`, `docker run`, `HPA`)
 - Each topic page has structured fields: summary, key points, a command/example
   with notes, common mistakes, a 30-second interview-answer guide, and a

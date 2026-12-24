@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DevOps Learning Dashboard</title>
-<meta name="description" content="DevOps, Cloud and AIOps learning dashboard: 176 topics from basic to advanced with search, progress tracking and a revision queue.">
+<meta name="description" content="DevOps, Cloud and AIOps learning dashboard: 176 topics across 10 technologies, from basic to advanced, with search, progress tracking and a revision queue.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="topbar">
   <div>
     <h1>DevOps Learning Dashboard</h1>
-    <p class="subtitle">Linux · Git · Docker · Kubernetes · AWS · Terraform · CI/CD · Monitoring · SRE · AIOps &amp; GenAI</p>
+    <p class="subtitle">Pick a technology to see its topics, basic to advanced.</p>
   </div>
   <div class="progress-wrap" aria-label="Overall progress">
     <div class="progress-label"><span id="progressText">0 / 0 done</span><span id="progressPct">0%</span></div>
@@ -20,60 +20,76 @@
 </header>
 
 <main class="layout">
-  <aside class="sidebar">
+  <div class="search-row">
     <label class="search-label" for="search">Search topics &amp; commands</label>
     <input id="search" type="search" placeholder='Try "OIDC", "docker run", "HPA"…' autocomplete="off">
-    <nav id="sectionNav" aria-label="Sections"></nav>
-    <section class="revision">
+  </div>
+
+  <!-- Home: only the 10 technology cards (+ continue / revision when present) -->
+  <section id="homeView">
+    <div id="continueCard" class="continue-card" hidden></div>
+
+    <section id="revisionSection" class="revision" hidden>
       <h2>Revision queue <span id="revisionCount" class="badge">0</span></h2>
       <p class="muted">Topics you marked Weak, ready to revisit.</p>
       <ul id="revisionList"></ul>
     </section>
-    <button id="resetBtn" class="ghost" type="button">Reset all progress</button>
-  </aside>
 
-  <section class="content">
-    <div id="topicListView">
-      <h2 id="listTitle">All topics</h2>
-      <p id="listMeta" class="muted"></p>
-      <div id="topicList" class="topic-grid"></div>
-      <p id="emptyState" class="muted" hidden>No topics match your search.</p>
-    </div>
+    <h2 class="section-heading">Technologies</h2>
+    <div id="techGrid" class="tech-grid"></div>
 
-    <article id="topicDetail" hidden>
-      <button id="backBtn" class="ghost" type="button">← Back to topics</button>
-      <p class="eyebrow"><span id="detailSection"></span> · <span id="detailLevel"></span></p>
-      <h2 id="detailTitle"></h2>
-
-      <h3>Summary</h3>
-      <p id="detailSummary"></p>
-
-      <h3>Key points</h3>
-      <ul id="detailKeyPoints"></ul>
-
-      <h3>Command / example</h3>
-      <pre><code id="detailCommand"></code></pre>
-      <p id="detailCommandNote" class="muted"></p>
-
-      <h3>Common mistakes</h3>
-      <ul id="detailMistakes"></ul>
-
-      <h3>30-second interview answer</h3>
-      <p id="detailInterview"></p>
-
-      <h3>Scenario question</h3>
-      <p id="detailScenario"></p>
-
-      <h3>Mark this topic</h3>
-      <div class="status-row" role="group" aria-label="Mark topic status">
-        <button type="button" data-status="weak" class="status-btn weak">Weak</button>
-        <button type="button" data-status="learning" class="status-btn learning">Learning</button>
-        <button type="button" data-status="done" class="status-btn done">Done</button>
-        <button type="button" data-status="" class="status-btn">Clear</button>
-      </div>
-      <p id="detailStatus" class="muted"></p>
-    </article>
+    <button id="resetBtn" class="ghost reset" type="button">Reset all progress</button>
   </section>
+
+  <!-- One technology: topics grouped by level -->
+  <section id="sectionView" hidden>
+    <button id="sectionBackBtn" class="ghost" type="button">← All technologies</button>
+    <h2 id="sectionTitle"></h2>
+    <p id="sectionMeta" class="muted"></p>
+    <div id="sectionTopics"></div>
+  </section>
+
+  <!-- Search results (only while searching) -->
+  <section id="searchView" hidden>
+    <h2 id="searchTitle"></h2>
+    <p id="searchMeta" class="muted"></p>
+    <div id="searchResults"></div>
+    <p id="searchEmpty" class="muted" hidden>No topics match your search.</p>
+  </section>
+
+  <article id="topicDetail" hidden>
+    <button id="backBtn" class="ghost" type="button">← Back</button>
+    <p class="eyebrow"><span id="detailSection"></span> · <span id="detailLevel"></span></p>
+    <h2 id="detailTitle"></h2>
+
+    <h3>Summary</h3>
+    <p id="detailSummary"></p>
+
+    <h3>Key points</h3>
+    <ul id="detailKeyPoints"></ul>
+
+    <h3>Command / example</h3>
+    <pre><code id="detailCommand"></code></pre>
+    <p id="detailCommandNote" class="muted"></p>
+
+    <h3>Common mistakes</h3>
+    <ul id="detailMistakes"></ul>
+
+    <h3>30-second interview answer</h3>
+    <p id="detailInterview"></p>
+
+    <h3>Scenario question</h3>
+    <p id="detailScenario"></p>
+
+    <h3>Mark this topic</h3>
+    <div class="status-row" role="group" aria-label="Mark topic status">
+      <button type="button" data-status="weak" class="status-btn weak">Weak</button>
+      <button type="button" data-status="learning" class="status-btn learning">Learning</button>
+      <button type="button" data-status="done" class="status-btn done">Done</button>
+      <button type="button" data-status="" class="status-btn">Clear</button>
+    </div>
+    <p id="detailStatus" class="muted"></p>
+  </article>
 </main>
 
 <footer class="footer">A personal learning project — progress is saved locally in your browser (localStorage).</footer>
